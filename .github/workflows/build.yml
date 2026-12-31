@@ -10,6 +10,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: unzip -o pet.zip
+      - run: |
+          cd pet/src/main/assets
+          base=https://cdn.jsdelivr.net/npm/three@0.147.0
+          curl -fsSLO $base/build/three.min.js
+          curl -fsSLO $base/examples/js/loaders/GLTFLoader.js
       - run: gradle -p pet assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: my-pet-apk, path: pet/build/outputs/apk/debug/*.apk }
